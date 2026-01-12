@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
@@ -66,3 +67,7 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
 "# Ecommerce" 
 "# Ecommerce" 
+=======
+# Ecommerce
+Laravel e-commerce platform featuring Inertia.js with seamless navigation and Tailwind CSS design. GSAP animations enhance the user experience. Role-based access includes Admin (full control), Responsable (order/stock management), and User (browse products, cart, secure checkout). A complete, scalable solution.
+>>>>>>> 616331acd3f59518e2da40ef720d1e7b810d5670
