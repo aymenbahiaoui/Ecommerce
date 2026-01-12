@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cool Zone Services - Solutions Techniques Professionnelles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 100%);
+        }
+        
+        .partner-logo {
+            transition: all 0.3s ease;
+            filter: grayscale(100%);
+            opacity: 0.7;
+        }
+        
+        .partner-logo:hover {
+            filter: grayscale(0);
+            opacity: 1;
+            transform: scale(1.05);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 20px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="fixed w-full z-50 bg-white shadow-md">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <img src="https://coolzone.ma/wp-content/uploads/2025/04/logo.png" alt="Cool Zone Logo" class="h-12">
+                    <span class="ml-3 text-xl font-bold text-blue-600">COOL ZONE</span>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#services" class="text-gray-700 hover:text-blue-600 font-medium transition">Services</a>
+                    <a href="#about" class="text-gray-700 hover:text-blue-600 font-medium transition">À propos</a>
+                    <a href="#why-us" class="text-gray-700 hover:text-blue-600 font-medium transition">Pourquoi nous?</a>
+                    <a href="#partners" class="text-gray-700 hover:text-blue-600 font-medium transition">Partenaires</a>
+                </nav>
+                <div class="hidden md:block">
+                    <a href="https://api.whatsapp.com/send/?phone=212663820045&amp;text&amp;type=phone_number&amp;app_absent=0" 
+                       target="_blank" 
+                       class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-full font-medium transition-all duration-300 transform hover:scale-105">
+                        Contactez-nous
+                    </a>
+                </div>
+                <button class="md:hidden text-gray-700 focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 hero-overlay z-10"></div>
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1605152276897-4f618f831968?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')"></div>
+        
+        <div class="container mx-auto px-6 relative z-20 text-center text-white">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 animate-fadeIn">Cool Zone Services</h1>
+            <p class="text-xl md:text-2xl max-w-3xl mx-auto mb-10 leading-relaxed">
+                Expert en solutions techniques sur mesure pour répondre à tous vos besoins industriels, hôteliers et résidentiels, nous mettons un point d'honneur à offrir des services adaptés et de haute qualité.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#services" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full font-medium transition-all duration-300 transform hover:scale-105">
+                    Nos Services
+                </a>
+                <a href="tel:+212663820045" class="bg-white hover:bg-gray-100 text-blue-600 px-8 py-3 rounded-full font-medium transition-all duration-300 transform hover:scale-105">
+                    <i class="fas fa-phone-alt mr-2"></i> +212 663 820045
+                </a>
+            </div>
+        </div>
+        
+        <div class="scroll-down">
+            <a href="#services" class="text-white">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <div class="inline-block mb-4">
+                    <div class="w-16 h-1 bg-blue-500 mx-auto"></div>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Nos Services</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Des solutions complètes pour tous vos besoins en climatisation, ventilation et traitement d'air
+                </p>
+            </div>
+            
+            <!-- Industrial Cooling Section -->
+            <div class="bg-gradient-to-r from-blue-50 to-gray-50 rounded-2xl p-8 md:p-12 mb-20 overflow-hidden">
+                <div class="flex flex-col lg:flex-row items-center">
+                    <div class="lg:w-1/2 mb-10 lg:mb-0 lg:pr-10">
+                        <h3 class="text-3xl font-bold mb-6 text-gray-800">Climatisation et Froid Industriel</h3>
+                        <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                            Nous concevons et installons des systèmes de climatisation et de réfrigération industrielle adaptés à vos besoins. Nos solutions garantissent un contrôle précis de la température pour vos espaces de travail, vos entrepôts ou vos installations spécialisées, avec une efficacité énergétique optimale.
+                        </p>
+                        <a href="https://api.whatsapp.com/send/?phone=212663820045&amp;text&amp;type=phone_number&amp;app_absent=0" 
+                           target="_blank" 
+                           class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105">
+                            <i class="fas fa-phone-alt mr-2"></i> APPELEZ-NOUS
+                        </a>
+                    </div>
+                    <div class="lg:w-1/2 relative">
+                        <img src="https://coolzone.ma/wp-content/uploads/2025/04/6f511d3c-e67c-4189-bd7f-2204329086db-1024x559.jpg" 
+                             alt="Climatisation industrielle" 
+                             class="rounded-xl shadow-xl w-full floating">
+                        <div class="absolute -bottom-6 -right-6 bg-blue-600 w-24 h-24 rounded-full opacity-20"></div>
+                        <div class="absolute -top-6 -left-6 bg-blue-400 w-20 h-20 rounded-full opacity-20"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Services Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-500 service-card">
+                    <div class="text-center mb-6">
+                        <div class="inline-block p-4 bg-blue-100 rounded-full">
+                            <img src="https://friotec.info/wp-content/uploads/2024/11/Capture-decran-2024-11-21-213712.png" 
+                                 alt="Climatisation" 
+                                 class="w-16 h-16 object-contain">
+                        </div>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 text-center text-gray-800">Climatisation, Désenfumage et Ventilation</h4>
+                    <p class="text-gray-600 text-center">
+                        Nous installons des systèmes de Climatisation, désenfumage et de ventilation pour garantir la sécurité et la qualité de l'air dans vos bâtiments.
+                    </p>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-500 service-card">
+                    <div class="text-center mb-6">
+                        <div class="inline-block p-4 bg-blue-100 rounded-full">
+                            <img src="https://friotec.info/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-24-at-19.49.23-4.jpeg" 
+                                 alt="Traitement d'air" 
+                                 class="w-16 h-16 object-contain">
+                        </div>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 text-center text-gray-800">Traitement et Filtration de l'Air</h4>
+                    <p class="text-gray-600 text-center">
+                        Nos solutions incluent le dépoussiérage industriel et la filtration avancée pour améliorer la qualité de l'air dans vos espaces.
+                    </p>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-500 service-card">
+                    <div class="text-center mb-6">
+                        <div class="inline-block p-4 bg-blue-100 rounded-full">
+                            <img src="https://friotec.info/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-24-at-19.49.22.jpeg" 
+                                 alt="Traitement d'eau" 
+                                 class="w-16 h-16 object-contain">
+                        </div>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 text-center text-gray-800">Traitement d'Eau et Piscines</h4>
+                    <p class="text-gray-600 text-center">
+                        Installation de tuyauterie et équipements sanitaires avec solutions intégrées utilisant des énergies renouvelables.
+                    </p>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-500 service-card">
+                    <div class="text-center mb-6">
+                        <div class="inline-block p-4 bg-blue-100 rounded-full">
+                            <img src="https://friotec.info/wp-content/uploads/2024/11/Capture-decran-2024-11-21-215903.png" 
+                                 alt="Solaire" 
+                                 class="w-16 h-16 object-contain">
+                        </div>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 text-center text-gray-800">Installations Solaires</h4>
+                    <p class="text-gray-600 text-center">
+                        Bénéficiez de solutions durables en énergie solaire pour réduire vos coûts énergétiques.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-12 lg:mb-0 lg:pr-10">
+                    <iframe src="https://maps.google.com/maps?q=G7J7%2BFPW%2C%20Bd%20Oued%20Sebou%2C%20Arrahma%2C%20Morocco&amp;t=m&amp;z=19&amp;output=embed&amp;iwloc=near" 
+                            class="w-full h-96 rounded-2xl shadow-xl border-0"></iframe>
+                </div>
+                <div class="lg:w-1/2">
+                    <h3 class="text-3xl font-bold mb-8 text-gray-800">À propos de nous</h3>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        Chez Coolzone, nous sommes spécialisés dans la climatisation, la ventilation et la réfrigération, offrant une large gamme de produits et de services pour répondre aux besoins de nos clients.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        Notre expertise s'étend de la fourniture de climatiseurs muraux, cassettes et gainables, à des solutions complètes de ventilation et de réfrigération.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        Nous proposons également des pièces détachées et des accessoires pour assurer le bon fonctionnement de vos équipements.
+                    </p>
+                    <p class="text-lg text-gray-600 leading-relaxed">
+                        Notre équipe dédiée est à votre disposition pour vous conseiller et vous accompagner dans vos projets, garantissant des solutions adaptées et un service de qualité.
+                    </p>
+                    
+                    <div class="mt-10 grid grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-lg shadow-sm flex items-center">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-check text-blue-600"></i>
+                            </div>
+                            <span class="font-medium">15+ Ans d'expérience</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm flex items-center">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-users text-blue-600"></i>
+                            </div>
+                            <span class="font-medium">Équipe qualifiée</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm flex items-center">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-project-diagram text-blue-600"></i>
+                            </div>
+                            <span class="font-medium">100+ Projets</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm flex items-center">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-star text-blue-600"></i>
+                            </div>
+                            <span class="font-medium">Clients satisfaits</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-us" class="py-20 gradient-bg text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Pourquoi choisir Cool Zone?</h2>
+                <p class="text-lg max-w-2xl mx-auto opacity-90">
+                    Nous nous engageons à fournir des services de qualité supérieure avec une approche client centrée sur vos besoins spécifiques.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white bg-opacity-10 p-8 rounded-xl backdrop-blur-sm border border-white border-opacity-20 hover:border-opacity-40 transition-all duration-300">
+                    <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-check text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 text-center">Produits de Qualité Supérieure</h4>
+                    <p class="text-center opacity-90">
+                        Nous travaillons uniquement avec les meilleures marques et fournisseurs pour garantir la durabilité et l'efficacité de nos installations.
+                    </p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="bg-white bg-opacity-10 p-8 rounded-xl backdrop-blur-sm border border-white border-opacity-20 hover:border-opacity-40 transition-all duration-300">
+                    <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-phone-alt text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 text-center">Service Client Réactif</h4>
+                    <p class="text-center opacity-90">
+                        Notre équipe est disponible 24/7 pour répondre à vos questions et intervenir rapidement en cas de besoin.
+                    </p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="bg-white bg-opacity-10 p-8 rounded-xl backdrop-blur-sm border border-white border-opacity-20 hover:border-opacity-40 transition-all duration-300">
+                    <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-wrench text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 text-center">Installation Professionnelle</h4>
+                    <p class="text-center opacity-90">
+                        Nos techniciens certifiés assurent une installation impeccable et un entretien régulier pour optimiser les performances.
+                    </p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="bg-white bg-opacity-10 p-8 rounded-xl backdrop-blur-sm border border-white border-opacity-20 hover:border-opacity-40 transition-all duration-300">
+                    <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-shield-alt text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 text-center">Garantie Étendue</h4>
+                    <p class="text-center opacity-90">
+                        Tous nos produits et services sont couverts par des garanties étendues pour votre tranquillité d'esprit.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center">
+                <a href="https://api.whatsapp.com/send/?phone=212663820045&amp;text&amp;type=phone_number&amp;app_absent=0" 
+                   target="_blank" 
+                   class="inline-block bg-white text-blue-600 hover:bg-gray-100 px-8 py-3 rounded-full font-medium transition-all duration-300 transform hover:scale-105">
+                    <i class="fas fa-calendar-alt mr-2"></i> Prendre rendez-vous
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section id="partners" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">Nos Partenaires</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Nous collaborons avec les meilleures marques du marché pour vous offrir des solutions de qualité.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+                <!-- Partner 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm flex items-center justify-center partner-logo">
+                    <img src="https://coolzone.ma/wp-content/uploads/2025/04/1679759852850.jpg" alt="ProvaClim" class="h-16 object-contain">
+                </div>
+                
+                <!-- Partner 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm flex items-center justify-center partner-logo">
+                    <img src="https://coolzone.ma/wp-content/uploads/2025/04/Screenshot-2025-04-04-102008.png" alt="Unico Clim" class="h-16 object-contain">
+                </div>
+                
+                <!-- Partner 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm flex items-center justify-center partner-logo">
+                    <img src="https://coolzone.ma/wp-content/uploads/2025/04/Screenshot-2025-04-04-102356.png" alt="BTSCom" class="h-16 object-contain">
+                </div>
+                
+                <!-- Partner 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm flex items-center justify-center partner-logo">
+                    <img src="https://coolzone.ma/wp-content/uploads/2025/04/Screenshot-2025-04-08-102727.png" alt="Friotec" class="h-16 object-contain">
+                </div>
+                
+                <!-- Partner 5 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm flex items-center justify-center partner-logo">
+                    <img src="https://media.licdn.com/dms/image/v2/D4E0BAQENVtxfQk4gBQ/company-logo_200_200/company-logo_200_200/0/1715857308124?e=2147483647&amp;v=beta&amp;t=kP-Kl65s0ctJXnW2ooPstDpMOe-QMA4rbTKmT_vOK80" alt="CGTC-Maroc" class="h-16 object-contain">
+                </div>
+                
+                <!-- Partner 6 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm flex items-center justify-center partner-logo">
+                    <img src="https://coolzone.ma/wp-content/uploads/2025/04/Screenshot-2025-04-11-113422.png" alt="MBWC" class="h-16 object-contain">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-gray-900 text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Prêt à améliorer votre confort thermique?</h2>
+            <p class="text-xl mb-10 max-w-3xl mx-auto">
+                Contactez-nous dès aujourd'hui pour une consultation gratuite et découvrez comment nous pouvons répondre à vos besoins.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="tel:+212663820045" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full font-medium transition-all duration-300 transform hover:scale-105">
+                    <i class="fas fa-phone-alt mr-2"></i> +212 663 820045
+                </a>
+                <a href="mailto:contact@coolzone.ma" class="bg-white hover:bg-gray-100 text-gray-900 px-8 py-4 rounded-full font-medium transition-all duration-300 transform hover:scale-105">
+                    <i class="fas fa-envelope mr-2"></i> contact@coolzone.ma
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <img src="https://coolzone.ma/wp-content/uploads/2025/04/logo.png" alt="Cool Zone Logo" class="h-12 mb-4">
+                    <p class="text-gray-400">
+                        Expert en solutions techniques sur mesure pour répondre à tous vos besoins industriels, hôteliers et résidentiels.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Liens rapides</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition">Services</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition">À propos</a></li>
+                        <li><a href="#why-us" class="text-gray-400 hover:text-white transition">Pourquoi nous?</a></li>
+                        <li><a href="#partners" class="text-gray-400 hover:text-white transition">Partenaires</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-3"></i> Bd Oued Sebou, Arrahma, Morocco
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3"></i> +212 663 820045
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3"></i> contact@coolzone.ma
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Suivez-nous</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-gray-700 hover:bg-blue-600 w-10 h-10 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 hover:bg-blue-400 w-10 h-10 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 hover:bg-pink-600 w-10 h-10 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 hover:bg-blue-500 w-10 h-10 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 Cool Zone Services. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize GSAP animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Register ScrollTrigger plugin
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // Animate hero section elements
+            gsap.from('header', { 
+                duration: 0.8, 
+                y: -50, 
+                opacity: 0, 
+                ease: "power2.out" 
+            });
+            
+            gsap.from('.hero-overlay', { 
+                duration: 1, 
+                opacity: 0, 
+                ease: "power2.inOut" 
+            });
+            
+            const heroTitle = document.querySelector('section.relative h1');
+            const heroText = document.querySelector('section.relative p');
+            const heroButtons = document.querySelectorAll('section.relative a');
+            
+            gsap.from(heroTitle, { 
+                duration: 1, 
+                y: 50, 
+                opacity: 0, 
+                delay: 0.3, 
+                ease: "power3.out" 
+            });
+            
+            gsap.from(heroText, { 
+                duration: 1, 
+                y: 50, 
+                opacity: 0, 
+                delay: 0.6, 
+                ease: "power3.out" 
+            });
+            
+            gsap.from(heroButtons, { 
+                duration: 1, 
+                y: 50, 
+                opacity: 0, 
+                delay: 0.9, 
+                stagger: 0.2,
+                ease: "power3.out" 
+            });
+            
+            gsap.from('.scroll-down', { 
+                duration: 1, 
+                y: 20, 
+                opacity: 0, 
+                delay: 1.5, 
+                ease: "power2.out" 
+            });
+            
+            // Animate section headings
+            gsap.utils.toArray('section h2, section h3').forEach((heading) => {
+                gsap.from(heading, {
+                    scrollTrigger: {
+                        trigger: heading,
+                        start: "top 80%",
+                        toggleActions: "play none none none"
+                    },
+                    y: 50,
+                    opacity: 0,
+                    duration: 0.8,
+                    ease: "power2.out"
+                });
+            });
+            
+            // Animate service cards
+            gsap.utils.toArray('.service-card').forEach((card, i) => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: "top 80%",
+                        toggleActions: "play none none none"
+                    },
+                    y: 50,
+                    opacity: 0,
+                    duration: 0.6,
+                    delay: i * 0.1,
+                    ease: "power2.out"
+                });
+            });
+            
+            // Animate why us cards
+            gsap.utils.toArray('#why-us div[class*="bg-white"]').forEach((card, i) => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: "top 80%",
+                        toggleActions: "play none none none"
+                    },
+                    y: 50,
+                    opacity: 0,
+                    duration: 0.6,
+                    delay: i * 0.1,
+                    ease: "power2.out"
+                });
+            });
+            
+            // Animate partner logos
+            gsap.utils.toArray('.partner-logo').forEach((logo, i) => {
+                gsap.from(logo, {
+                    scrollTrigger: {
+                        trigger: logo,
+                        start: "top 80%",
+                        toggleActions: "play none none none"
+                    },
+                    y: 50,
+                    opacity: 0,
+                    duration: 0.6,
+                    delay: i * 0.05,
+                    ease: "power2.out"
+                });
+            });
+            
+            // Floating animation for hero image
+            gsap.to('.floating', {
+                y: 15,
+                duration: 2,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            });
+        });
+    </script>
+</body>
+</html>

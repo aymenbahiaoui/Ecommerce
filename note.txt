@@ -1,0 +1,26 @@
+ <table className="w-full border-collapse bg-white shadow-lg rounded-lg">
+                        <thead className="bg-gray-800 text-white">
+                            <tr>
+                                <th className="py-3 px-4 text-left">ID</th>
+                                <th className="py-3 px-4 text-left">Utilisateur</th>
+                                <th className="py-3 px-4 text-left">Produit</th>
+                                <th className="py-3 px-4 text-left">Quantité</th>
+                                <th className="py-3 px-4 text-left">Prix</th>
+                                <th className="py-3 px-4 text-left">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {paniers.map((panier, index) => (
+                                <tr key={panier.id} className={`${index % 2 === 0 ? 'bg-gray-100' : 'bg-white'}`}>
+                                    <td className="py-3 px-4">{panier.id}</td>
+                                    <td className="py-3 px-4">{panier.user?.name ?? 'N/A'}</td>
+                                    <td className="py-3 px-4">{panier.produit?.nom ?? 'N/A'}</td>
+                                    <td className="py-3 px-4">{panier.quantity}</td>
+                                    <td className="py-3 px-4">{panier.price} €</td>
+                                    <td className={`py-3 px-4 font-semibold ${panier.status === 'not_paid' ? 'text-red-600' : 'text-green-600'}`}>
+                                        {panier.status}
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table> 
